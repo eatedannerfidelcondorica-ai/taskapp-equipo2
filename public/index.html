@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskApp — Iniciar Sesión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-wrapper">
+    <!-- Panel izquierdo decorativo -->
+    <div class="auth-brand">
+      <div class="brand-content">
+        <div class="brand-logo">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <rect width="48" height="48" rx="14" fill="#6366f1"/>
+            <path d="M14 24l8 8 12-16" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h1 class="brand-title">TaskApp</h1>
+        <p class="brand-sub">Organiza tu día, logra más.</p>
+        <ul class="brand-features">
+          <li>✓ Gestión de tareas por prioridad</li>
+          <li>✓ Seguimiento de progreso</li>
+          <li>✓ Acceso desde cualquier dispositivo</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Panel derecho: formulario -->
+    <div class="auth-form-panel">
+      <div class="auth-form-container">
+
+        <!-- Tabs -->
+        <div class="auth-tabs">
+          <button class="tab-btn active" data-tab="login">Iniciar sesión</button>
+          <button class="tab-btn" data-tab="register">Registrarse</button>
+        </div>
+
+        <!-- Alerta -->
+        <div id="alert" class="alert hidden"></div>
+
+        <!-- Login -->
+        <div id="tab-login" class="tab-content active">
+          <h2 class="form-title">Bienvenido de nuevo</h2>
+          <p class="form-sub">Ingresa tus credenciales para continuar</p>
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" id="login-email" placeholder="tu@correo.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label>Contraseña</label>
+            <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password" />
+          </div>
+          <button class="btn-primary" id="btn-login">
+            <span class="btn-text">Iniciar sesión</span>
+            <span class="btn-loader hidden">Cargando...</span>
+          </button>
+        </div>
+
+        <!-- Register -->
+        <div id="tab-register" class="tab-content">
+          <h2 class="form-title">Crear cuenta</h2>
+          <p class="form-sub">Regístrate gratis en segundos</p>
+          <div class="form-group">
+            <label>Nombre completo</label>
+            <input type="text" id="reg-nombre" placeholder="Tu nombre" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" id="reg-email" placeholder="tu@correo.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label>Contraseña <span class="hint">(mín. 6 caracteres)</span></label>
+            <input type="password" id="reg-password" placeholder="••••••••" autocomplete="new-password" />
+          </div>
+          <button class="btn-primary" id="btn-register">
+            <span class="btn-text">Crear cuenta</span>
+            <span class="btn-loader hidden">Cargando...</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/auth.js"></script>
+</body>
+</html>

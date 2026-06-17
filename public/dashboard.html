@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskApp — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="dashboard-page">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+          <rect width="48" height="48" rx="14" fill="#6366f1"/>
+          <path d="M14 24l8 8 12-16" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>TaskApp</span>
+      </div>
+      <div class="header-user">
+        <span id="user-greeting">Hola, ...</span>
+        <button class="btn-logout" id="btn-logout">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="dashboard-main">
+
+    <!-- Stats -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-num" id="stat-total">—</span>
+        <span class="stat-label">Total tareas</span>
+      </div>
+      <div class="stat-card accent-green">
+        <span class="stat-num" id="stat-completadas">—</span>
+        <span class="stat-label">Completadas</span>
+      </div>
+      <div class="stat-card accent-yellow">
+        <span class="stat-num" id="stat-pendientes">—</span>
+        <span class="stat-label">Pendientes</span>
+      </div>
+      <div class="stat-card accent-red">
+        <span class="stat-num" id="stat-alta">—</span>
+        <span class="stat-label">Alta prioridad</span>
+      </div>
+    </section>
+
+    <!-- Crear tarea -->
+    <section class="crear-tarea-section">
+      <h2 class="section-title">Nueva tarea</h2>
+      <div class="crear-tarea-form">
+        <input type="text" id="nueva-titulo" placeholder="¿Qué necesitas hacer?" maxlength="200" />
+        <textarea id="nueva-descripcion" placeholder="Descripción (opcional)" rows="2"></textarea>
+        <div class="crear-tarea-footer">
+          <div class="prioridad-select">
+            <label>Prioridad:</label>
+            <select id="nueva-prioridad">
+              <option value="alta">🔴 Alta</option>
+              <option value="media" selected>🟡 Media</option>
+              <option value="baja">🟢 Baja</option>
+            </select>
+          </div>
+          <button class="btn-primary" id="btn-crear">+ Agregar tarea</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="tareas-section">
+      <div class="tareas-header">
+        <h2 class="section-title">Mis tareas</h2>
+        <div class="filtros">
+          <button class="filtro-btn active" data-filter="todas">Todas</button>
+          <button class="filtro-btn" data-filter="pendientes">Pendientes</button>
+          <button class="filtro-btn" data-filter="completadas">Completadas</button>
+          <button class="filtro-btn" data-filter="alta">🔴 Alta</button>
+        </div>
+      </div>
+
+      <!-- Lista de tareas -->
+      <div id="tareas-lista" class="tareas-lista">
+        <div class="loading-state">Cargando tareas...</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal editar tarea -->
+  <div id="modal-editar" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Editar tarea</h3>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id" />
+        <div class="form-group">
+          <label>Título</label>
+          <input type="text" id="edit-titulo" maxlength="200" />
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea id="edit-descripcion" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Prioridad</label>
+          <select id="edit-prioridad">
+            <option value="alta">🔴 Alta</option>
+            <option value="media">🟡 Media</option>
+            <option value="baja">🟢 Baja</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="edit-completada" />
+            Marcar como completada
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modal-cancel">Cancelar</button>
+        <button class="btn-primary" id="btn-guardar-edicion">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
