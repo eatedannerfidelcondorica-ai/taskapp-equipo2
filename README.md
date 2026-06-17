@@ -228,13 +228,6 @@ El sistema implementa:
 
 ---
 
-# 📸 Capturas del Sistema
-
-### 🔐 Pantalla de Login
-
-![Vercel](https://www.mitrais.com/news-updates/how-to-deploy-next-js-with-vercel/)
-
-
 # 🎓 Proyecto Académico
 
 Desarrollado para la asignatura de **Ingeniería de Software**.
