@@ -120,4 +120,4 @@ taskapp/
 
 ## 📄 Licencia
 
-Proyecto académico — UNIFRANZ Campus El Alto, 2024
+Proyecto académico — UNIFRANZ Campus El Alto, 2026
